@@ -62,6 +62,27 @@
 - **DeepSeek V4 Flash abliterated**: 154 ГБ Q4 — вне досягаемости (нужно 192 ГБ).
 - Аbliteration почти не стоит скорости (62.0 против 62.1 ток/с — замер kextcache).
 
+## Проверка upstream-стека (08.12.2026)
+
+Отдельный проход по официальным источникам: что изменилось в поддержке Volta у больших
+проектов и какие ограничения подтверждены документацией, а не слухами.
+
+| Проверка | Результат | Источник |
+|---|---|---|
+| upstream vLLM и Volta | официально требуется **CC 7.5+**; prebuilt-колёса собраны без sm_70. Возврат Volta просили — закрыто без мержа (#43561) | [vLLM GPU install](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) |
+| Кванты в upstream vLLM на Volta | ✅ GPTQ, GGUF, bitsandbytes · ❌ AWQ, Marlin, FP8 W8A8, INT8 W8A8 | [quantization matrix](https://docs.vllm.ai/en/stable/features/quantization/index.html) |
+| Драйвер 580 — последний | 590.x и 595.x ВЦ «ignore this GPU»; остаётся только 580.xx | [NVIDIA forum](https://forums.developer.nvidia.com/t/latest-v100-driver/357228) |
+| CUDA 13 | удалила Maxwell/Pascal/Volta из cuFFT и cuSPARSE — сборки на 12.x не «устарели», они единственные | [CUDA release notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) |
+| MIG | только CC ≥ 8.0 — на V100 **невозможен**, изоляция только процессами и `CUDA_VISIBLE_DEVICES` | [MIG guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html) |
+| FlashAttention-2 / FlashInfer / Marlin | FA2 — Ampere+; FlashInfer — SM75+; Marlin — CC 8.0+. На V100 их нет ни в одном движке | [FA](https://github.com/Dao-AILab/flash-attention), [FlashInfer](https://github.com/flashinfer-ai/flashinfer), [Marlin](https://github.com/IST-DASLab/marlin) |
+| llama.cpp: FA по строкам KV | на Volta отключён путь `kv_rows`, поэтому `--kv-unified`/многоseq теряет скорость; обычный FA-путь работает | [issue #33635](https://github.com/ggml-org/llama.cpp/issues/33635) (05.12.2026) |
+| Ollama | 0.30.x пропускала V100 из-за CUDA 13-библиотек; рабочая — **0.24.0**; в проекте не используется | [issue #16533](https://github.com/ollama/ollama/issues/16533), [#16449](https://github.com/ollama/ollama/issues/16449) |
+| PyTorch | официальные сборки под SM70 свернуты (09.2026); колесо 1Cat 1.5.4 несёт свой torch cu128 | релиз-ноты 1Cat |
+
+**Что это меняет для нас:** ничего в выборе движков (llama.cpp + 1Cat и так обходят upstream
+vLLM), но фиксирует границы: 580.xx и CUDA 12.8 — не «старьё, которое пора обновить», а
+единственная рабочая ветка; AWQ/Marlin/FP8 в upstream не ждём; MIG-изоляция не появится.
+
 ## Все источники
 
 **RU:** Хабр [«сервер для LLM дешевле RTX 3090»](https://habr.com/ru/articles/1084234/),

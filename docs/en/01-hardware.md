@@ -16,8 +16,9 @@
 | Disk | NVMe 4–8 GB/s | model checkpoints are 20–90 GB |
 | OS | Ubuntu 24.04+ | glibc ≥ 2.38, GLIBCXX ≥ 3.4.30 |
 
-**How the TP4 set is assembled (status 22 Nov):** either a ready-made 4×SXM2 32GB NVLink module,
-or the **4-slot SXM2 NVLink PCB (one kit, bought)** plus **V100 SXM2 32GB cards**. In hand: **three SXM2**
+**How the TP4 set is assembled (status 2026-12-08):** not a ready-made 4×SXM2 32GB module but the
+**4-slot SXM2 NVLink PCB (one kit, bought, ships with 2× V100 16GB)** plus **V100 SXM2 32GB cards**.
+In hand: **three SXM2 32GB**
 (3 of the 4 sockets filled, 96 GB in the pool); one of them arrived on an SXM2→PCIe adapter and is taken
 off it before mounting. The fourth card is bought together with RAM — that is what makes the full 128 GB
 single pool. The **V100 SXM2 16GB cards that come with the carrier are not used** in this build, though

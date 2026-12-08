@@ -23,9 +23,16 @@ gantt
     S9. TTS service + book acceptance :9, 10
 ```
 
-**S0 — Lots check.** Buy 4× V100 SXM2 **32GB** (homogeneous!), a 4-module base with NVLink bridges,
-SFF adapters + cables, 4 waterblocks, a 360×45 + 240×30 loop, a 2 kW PSU. Count washers/springs;
-haggle (sellers expect 10–20% off). Acceptance: everything present, photos both sides.
+**S0 — Lots check.** *Status 2026-12-08: the rig is still being bought; two positions short of assembly.*
+Bought: a **4-slot SXM2 NVLink carrier PCB** (with 2× 16 GB V100 for bring-up and spares),
+**three V100 SXM2 32GB** cards (3 of 4 sockets, 96 GB in the pool; one arrived on an SXM2→PCIe
+adapter), **Atermiter X99 Dual X99**, **2× Xeon E5-2695 v4**, 2 TB NVMe, the 12 V “2000 W” PSU with
+two Pico boards, the **Ginzzu V503** case, the water loop (two 360 mm radiators, 24 fittings),
+2× LGA2011-3 coolers and a metering smart socket.
+Still to buy: the **fourth V100 SXM2 32GB** (~63 046 RUB) and **RAM 8× 32 GB DDR4-2400 REG ECC 2Rx4**
+(~111 614 RUB in two kits). After that — 128 GB as one pool, 523 950 RUB turnkey.
+Count washers/springs; haggle (sellers expect 10–20% off). Acceptance: all four 32 GB cards and all
+RAM present, photos of every board taken.
 
 **S1 — Bench assembly.** SXM2 seating per spec; X-pattern paste; 5 mm VRM pads; 24 h leak test.
 Acceptance: 4 modules visible in lspci, no leaks.

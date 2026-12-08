@@ -7,21 +7,26 @@
 This is the working instruction from unboxing to the first token. Everything that can be checked
 by a command is given as a command with the expected output: if the output differs, stop and fix.
 
-## 0. Configuration of record (2026-11-20)
+## 0. Configuration of record (status 2026-12-08)
 
 | Component | Exact part | Status |
 |---|---|---|
-| GPU | **4× Tesla V100 SXM2 32GB** on a single carrier board with full NVLink, Broadcom PEX8748 switch, **one PCIe 3.0 x16** uplink, **2× 8-pin up to 1200 W** | bought |
+| GPU | **4× Tesla V100 SXM2 32GB** on a carrier board with full NVLink, Broadcom PEX8748 switch, **one PCIe 3.0 x16** uplink, **2× 8-pin up to 1200 W** | carrier + 2× 16 GB bought; **3 of 4 32 GB cards in hand**, the fourth is being bought |
 | Motherboard | **Atermiter X99 Dual X99** (ZX-DU99D4 family), E-ATX, C612, 2× LGA2011-3, 8× DDR4 DIMM, 2× M.2 NVMe | bought |
 | CPU | **2× Intel Xeon E5-2695 v4** — 18C/36T, 2.1–3.3 GHz, 45 MB L3, 120 W, 40 PCIe 3.0 lanes, DDR4-2400 | bought |
 | RAM | **256 GB = 8× 32 GB DDR4-2400 REG ECC (RDIMM 2Rx4)**, 1 DIMM per channel, 76.8 GB/s per socket | to buy |
 | PSU | **12 V-only "2000 W" (12 V / 166 A, 10× 6+2)** + **2× PICO-BOX 12 V→ATX 160 W**: the board's 24-pin through a Pico, CPU EPS and the module straight off 12 V | bought |
 | Disk | NVMe M.2, 2 TB | bought |
-| Cooling | 2× LGA2011-3 coolers (square ILM), ≥3× 140 mm case fans | to buy/check |
+| Case | **Ginzzu V503** (ATX cube, tempered glass) | bought |
+| Cooling | 2× LGA2011-3 coolers (square ILM) + loop: 400 ml pump, 24 G1/4 fittings, 6× ARGB 120 mm, 2× 360 mm radiators | bought |
 | OS | Ubuntu 24.04 LTS | — |
 
 Power envelope: ~250 W idle (V100 SXM2 does not power-save, ~42 W per card), 900–1100 W under load,
 up to 1400 W peak while a model loads.
+
+> **Purchase status.** Assembly starts when the fourth card and the RAM arrive: the pool is 96 GB now,
+> 128 GB homogeneous afterwards — which is exactly what TP4 needs. The build order does not change:
+> platform without the module → power → module ([02-roadmap](02-roadmap.md), stage 0).
 
 ## 1. Before assembly
 

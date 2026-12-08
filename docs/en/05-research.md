@@ -47,6 +47,27 @@ flagship that fits our 128 GB. Hermes 4-70B: SOTA RefusalBench. AliceAI-80B-A3B 
 Russian MoE. Nemotron Bolt: GPQA 88.83. DeepSeek V4 Flash abliterated: 154 GB Q4 — out of reach
 (192 GB class). Abliteration costs ~0 speed (62.0 vs 62.1 tok/s).
 
+## Upstream stack audit (2026-12-08)
+
+A dedicated pass over primary sources: what changed in Volta support at the big projects and which
+limits are confirmed by documentation rather than hearsay.
+
+| Check | Result | Source |
+|---|---|---|
+| upstream vLLM and Volta | officially **CC 7.5+**; prebuilt wheels ship without sm_70. A Volta reinstatement request was closed unmerged (#43561) | [vLLM GPU install](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/) |
+| Quantization in upstream vLLM on Volta | ✅ GPTQ, GGUF, bitsandbytes · ❌ AWQ, Marlin, FP8 W8A8, INT8 W8A8 | [quantization matrix](https://docs.vllm.ai/en/stable/features/quantization/index.html) |
+| Driver 580 is the last | 590.x and 595.x “ignore this GPU”; only 580.xx remains | [NVIDIA forum](https://forums.developer.nvidia.com/t/latest-v100-driver/357228) |
+| CUDA 13 | dropped Maxwell/Pascal/Volta from cuFFT and cuSPARSE — 12.x builds are not “old”, they are the only ones | [CUDA release notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) |
+| MIG | CC ≥ 8.0 only — **impossible** on V100; isolation by process and `CUDA_VISIBLE_DEVICES` only | [MIG guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html) |
+| FlashAttention-2 / FlashInfer / Marlin | FA2 — Ampere+; FlashInfer — SM75+; Marlin — CC 8.0+. None of them on V100 in any engine | [FA](https://github.com/Dao-AILab/flash-attention), [FlashInfer](https://github.com/flashinfer-ai/flashinfer), [Marlin](https://github.com/IST-DASLab/marlin) |
+| llama.cpp: FA over K/V rows | the `kv_rows` path is disabled on Volta, so `--kv-unified`/multi-seq loses speed; the regular FA path works | [issue #33635](https://github.com/ggml-org/llama.cpp/issues/33635) (2026-12-05) |
+| Ollama | 0.30.x skipped V100 because of CUDA 13 libraries; working version **0.24.0**; not used in this project | [issue #16533](https://github.com/ollama/ollama/issues/16533), [#16449](https://github.com/ollama/ollama/issues/16449) |
+| PyTorch | official SM70 builds wound down (09.2026); the 1Cat 1.5.4 wheel carries its own cu128 torch | 1Cat release notes |
+
+**What this changes for us:** nothing in engine choice (llama.cpp + 1Cat already bypass upstream
+vLLM), but it fixes the boundaries: 580.xx and CUDA 12.8 are not “stale, upgrade them” — they are the
+only working branch; AWQ/Marlin/FP8 will not appear upstream; MIG isolation will never exist here.
+
 ## Sources
 
 **RU:** [Habr: LLM server cheaper than RTX 3090](https://habr.com/ru/articles/1084234/),

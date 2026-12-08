@@ -157,6 +157,12 @@ flowchart LR
 
 **Фотолетопись сборки.** Пустой корпус Ginzzu V503, 22.11.2026, ещё без платы и модуля — [case-empty-2026-11-22.jpg](assets/photos/case-empty-2026-11-22.jpg). Плата **Atermiter X99 dual** (фото лота) — [board-atermiter-2026-11-22.jpg](assets/photos/board-atermiter-2026-11-22.jpg). Дальше сюда пойдут снимки по мере монтажа: плата на стойках, несущая с картами, опрессовка контура.
 
+> **Статус на 08.12.2026:** машина в докупке. На руках несущая с полным NVLink и **3 из 4** карт
+> V100 SXM2 32GB (в пуле 96 ГБ), вся обвязка, корпус и СЖО. Ждём **четвёртую карту (63 046 ₽)** и
+> **RAM 8× 32 ГБ (111 614 ₽)** — после них 128 ГБ однородно и «под ключ» 523 950 ₽. Сборка (этап 1)
+> стартует сразу после прихода этих двух позиций; порядок и критерии приёмки не меняются.
+> Отдельный проход по upstream-стеку от 08.12 — в [05-research](docs/ru/05-research.md#проверка-upstream-стека-08122026).
+
 Водяной контур собран под **240 Вт CPU** сразу и с запасом под водоблоки GPU: 24 фитинга — это
 2 CPU + помпа + радиатор с запасом на 4 карты. В мануале — порядок опрессовки: сутки на
 герметичность до подачи напряжения, дельта на CPU ≤ 35 °C, жидкость — дистиллят + биоцид.
@@ -348,6 +354,13 @@ NV4/NV6 and `nvlink -e` zeros. Acceptance: `gpu-burn 300` at ≤85 °C.
 Photos: the empty Ginzzu V503 case on 22 Nov 2026, before the board and module go in — [case-empty-2026-11-22.jpg](assets/photos/case-empty-2026-11-22.jpg); the Atermiter X99 dual board as listed — [board-atermiter-2026-11-22.jpg](assets/photos/board-atermiter-2026-11-22.jpg). Build shots follow.
 
 Diagrams: [chassis layout](assets/chassis-layout.svg) and [power topology](assets/power-topology.svg).
+
+> **Status as of 2026-12-08:** the rig is still being bought. In hand: the full-NVLink carrier and
+> **3 of 4** V100 SXM2 32GB cards (96 GB in the pool), all supporting hardware, the case and the
+> water loop. Waiting on the **fourth card (63 046 RUB)** and **RAM 8× 32 GB (111 614 RUB)** — then
+> 128 GB homogeneous and 523 950 RUB turnkey. Stage 1 assembly starts the moment those two land; the
+> order and acceptance criteria are unchanged. The 08.12 upstream audit is in
+> [05-research](docs/en/05-research.md#upstream-stack-audit-2026-12-08).
 
 ### Budget
 
