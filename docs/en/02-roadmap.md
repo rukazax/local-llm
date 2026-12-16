@@ -34,6 +34,11 @@ Still to buy: the **fourth V100 SXM2 32GB** (~63 046 RUB) and **RAM 8× 32 GB DD
 Count washers/springs; haggle (sellers expect 10–20% off). Acceptance: all four 32 GB cards and all
 RAM present, photos of every board taken.
 
+**Update 2026-12-16:** 3×32 on hand, 4th card is the blocker; RAM — one 128 GB (4×32) kit ordered
+15.12, a second kit is needed; board replaced with Huananzhi X99-F8D PLUS + TPM2.0 (ordered 13.12,
+12 466 RUB), Atermiter is a spare. Acceptance and first-start trigger — [10-acceptance](10-acceptance.md),
+details — [11-status-2026-12-16](11-status-2026-12-16.md).
+
 **S1 — Bench assembly.** SXM2 seating per spec; X-pattern paste; 5 mm VRM pads; 24 h leak test.
 Acceptance: 4 modules visible in lspci, no leaks.
 

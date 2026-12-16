@@ -7,7 +7,7 @@
 This is the working instruction from unboxing to the first token. Everything that can be checked
 by a command is given as a command with the expected output: if the output differs, stop and fix.
 
-## 0. Configuration of record (status 2026-12-08)
+## 0. Configuration of record (status 2026-12-16)
 
 | Component | Exact part | Status |
 |---|---|---|
@@ -27,6 +27,12 @@ up to 1400 W peak while a model loads.
 > **Purchase status.** Assembly starts when the fourth card and the RAM arrive: the pool is 96 GB now,
 > 128 GB homogeneous afterwards — which is exactly what TP4 needs. The build order does not change:
 > platform without the module → power → module ([02-roadmap](02-roadmap.md), stage 0).
+
+**Update 2026-12-16:** board replaced with Huananzhi X99-F8D PLUS + TPM2.0 (ordered 13.12,
+12 466 RUB; C612, 3× x16 + 3× x8, 8× DDR4, 3× M.2, E-ATX 305×330, 1× EPS, Square ILM, no BMC);
+Atermiter is a spare. RAM: one 128 GB (4×32) kit ordered 15.12, second needed. 4th V100 32GB is
+the blocker. Checked without hardware: `tests/run-mock.sh` 2/2, `12-audit-model.sh` good → 0,
+bad → 1. llama.cpp pinned at `f294bd88…` (b13334, 15.12.2026). Criteria — [10-acceptance](10-acceptance.md).
 
 ## 1. Before assembly
 
