@@ -98,5 +98,7 @@ DIY-сборка (M0CgzCR3uwk).
 **Наша база:** дайджесты в общей памяти DSH (8343bcf0, 8b9482ef, ee7923ee, 9e7cd0af, 8de10650),
 [локальный отчёт](../../reports/ai-nas-v100-roadmap-2026-11-19.md) (workspace pc_admin).
 
+**Самообучение «Сервисы»:** [пробный прогон 15.12.2026](../research/services-selflearning-2026-12-15.md)
+
 ---
 #local-llm #research #sources #benchmarks
