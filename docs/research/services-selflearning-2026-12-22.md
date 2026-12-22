@@ -32,7 +32,7 @@ llama.cpp, vLLM/1Cat, LightRAG, restic, NUT, LUKS/TPM, nftables, SSH, монит
 - стандарты/спеки: 23 записи в `standards/seed.jsonl` (+6 RFC/man) и 12 в
   `registry/extra.jsonl` (+5 release notes/benchmark);
 - недоступен один источник: `samba-doc` (`http_403`, WAF отдаёт 403 для urllib/curl;
-  официальные man-страницы Samba с тем же WAF недоступны).
+  официальные man-страницы Samba нашему HTTP-клиенту также недоступны).
 
 ## Инструменты и исправления
 
@@ -47,7 +47,7 @@ llama.cpp, vLLM/1Cat, LightRAG, restic, NUT, LUKS/TPM, nftables, SSH, монит
   просел 1.0 → 0.9 из-за трёх релизов одного вендора в топ-5; ограничение вернуло 1.0.
 - `tools/fullrun.py`: обновлена формулировка пробелов в DASHBOARD (issue/benchmark
   всё ещё мало, до цели 100×100 работ далеко).
-- Починены URL: Samba docs → рабочая man-страница Samba, Samba repo → GitHub,
+- Починены URL: Samba repo → GitHub-зеркало; `samba-doc` остался недоступен (403 WAF),
   cryptsetup docs → GitLab wiki, nftables man → netfilter, V100 datasheet и NVIDIA
   driver release notes → рабочие URL; добавлены старые/новые source-записи.
 
@@ -157,7 +157,7 @@ llama.cpp, vLLM/1Cat, LightRAG, restic, NUT, LUKS/TPM, nftables, SSH, монит
 - Обновить 100×100: 402 работы при 135 вендорах; следующие прогоны — новые
   релизы/issue и официальные release notes.
 - `samba-doc` остаётся недоступным через наш HTTP-клиент; при необходимости
-  использовать GitHub-репозиторий Samba (уже в индексе) или man-страницы.
+  использовать GitHub-репозиторий Samba (уже в индексе); сайт samba.org отдаёт 403 нашему HTTP-клиенту.
 - Применить пункты 1–4 из «Что применить» в следующих окнах обслуживания
   (в этом прогоне изменения в системные файлы не вносились — ограничение задачи:
   писать только в `research/services`).
